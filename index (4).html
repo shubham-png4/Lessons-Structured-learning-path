@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLForge - Master SQL Interactively</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional inline for quick styling */
+        .lesson-card { padding: 1.5rem; margin: 1rem; background: rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; }
+        .lesson-card:hover { transform: translateY(-5px); background: rgba(59,130,246,0.3); }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+        th, td { border: 1px solid #60a5fa; padding: 0.5rem; text-align: left; }
+        th { background: #1e40af; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SQLForge</div>
+            <ul>
+                <li onclick="navigateTo('home')">Home</li>
+                <li onclick="navigateTo('lessons')">Lessons</li>
+                <li onclick="navigateTo('flashcards')">Flashcards</li>
+                <li onclick="navigateTo('animations')">Visualizations</li>
+                <li onclick="navigateTo('quiz')">Quiz</li>
+                <li onclick="navigateTo('playground')">Playground</li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <h1>Master SQL with Interactive Learning</h1>
+            <p>Learn SQL from basics to advanced concepts through flashcards, live visualizations, quizzes, and a real-time query playground.</p>
+            <button onclick="navigateTo('lessons')">Start Learning Now</button>
+        </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="lessons" class="section">
+        <h2>SQL Lessons</h2>
+        <div id="lessons-list"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="flashcards" class="section">
+        <h2>SQL Flashcards</h2>
+        <div class="flashcard-container">
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                <div class="card-front">
+                    <h2 id="question">Click Start to Begin</h2>
+                </div>
+                <div class="card-back">
+                    <h2 id="answer"></h2>
+                    <div id="example-code" style="margin-top: 1rem; font-family: monospace; background: #0f172a; padding: 1rem; border-radius: 8px;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="navigation">
+            <button onclick="prevCard()">← Previous</button>
+            <button onclick="nextCard()">Next →</button>
+            <button onclick="markKnown()">I Know This</button>
+        </div>
+    </section>
+
+    <!-- ANIMATIONS / VISUALIZATIONS -->
+    <section id="animations" class="section">
+        <h2>SQL Query Visualizations</h2>
+        <div>
+            <button onclick="showVisualization(0)">SELECT with JOIN</button>
+            <button onclick="showVisualization(1)">GROUP BY Aggregation</button>
+            <button onclick="showVisualization(2)">INSERT Visualization</button>
+        </div>
+        <canvas id="animCanvas" width="800" height="400"></canvas>
+        <button onclick="startVisualization()">Run Animation</button>
+        <button onclick="resetVisualization()">Reset</button>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="section">
+        <h2>SQL Knowledge Quiz</h2>
+        <div id="quiz-question"></div>
+        <div id="quiz-options"></div>
+        <button onclick="submitAnswer()">Submit Answer</button>
+        <div id="quiz-feedback"></div>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section id="playground" class="section">
+        <h2>SQL Playground (Simulated)</h2>
+        <textarea id="sqlEditor" rows="8" style="width: 100%; font-family: monospace; background: #0f172a; color: #fff; padding: 1rem;">SELECT * FROM employees;</textarea>
+        <button onclick="runSQL()">Execute Query</button>
+        <pre id="sqlOutput" style="background: #1e2937; padding: 1rem; margin-top: 1rem; min-height: 200px; overflow: auto;"></pre>
+        <p><small>Try: SELECT name, salary FROM employees WHERE salary > 50000;</small></p>
+    </section>
+
+    <footer>
+        <p>SQLForge • Built with ❤️ using Vanilla HTML, CSS & JavaScript • Perfect for GitHub Pages</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
